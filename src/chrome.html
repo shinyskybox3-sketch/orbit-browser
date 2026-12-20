@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Browser</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #171923;
+      color: white;
+    }
+
+    #tabs {
+      height: 42px;
+      padding: 8px;
+      background: #10121a;
+    }
+
+    #toolbar {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #222633;
+    }
+
+    button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #343b4d;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { background: #46516a; }
+
+    #address {
+      flex: 1;
+      min-width: 100px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: #111520;
+      color: white;
+      outline: none;
+    }
+
+    webview {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 100px);
+    }
+  </style>
+</head>
+<body>
+  <div id="tabs">Orbit Browser</div>
+
+  <div id="toolbar">
+    <button id="back">←</button>
+    <button id="forward">→</button>
+    <button id="reload">↻</button>
+    <button id="home">⌂</button>
+    <input id="address" placeholder="Search or enter a website">
+    <button id="go">Go</button>
+  </div>
+
+  <webview id="browser" src="home.html"></webview>
+
+  <script src="chrome.js"></script>
+</body>
+</html>
